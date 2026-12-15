@@ -14,5 +14,9 @@ verify=$(mktemp -d)
 trap 'rm -rf "$verify"' EXIT
 ditto -xk "dist/$name" "$verify"
 codesign --verify --strict --deep "$verify/Harbor.app"
-lipo "$verify/Harbor.app/Contents/MacOS/Harbor" -verify_arch arm64 x86_64
+archs=$(lipo -archs "$verify/Harbor.app/Contents/MacOS/Harbor")
+echo "Verified architectures $archs"
+for arch in arm64 x86_64; do
+  [[ " $archs " == *" $arch "* ]] || exit 1
+done
 cat dist/SHA256SUMS
