@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Harbor</title>
+    <link href="bundle.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <aside>
+      <div id="brand"></div>
+      <nav id="nav"></nav>
+      <div id="projects"></div>
+      <div id="history"></div>
+      <footer></footer>
+    </aside>
+    <main>
+      <header></header>
+      <div id="layout">
+        <section id="chat">
+          <div id="messages"><div id="feed"></div></div>
+          <div id="dock">
+            <div id="intro">
+              <img src="harbor.svg" alt="" />
+              <h1>What shall we build?</h1>
+              <div id="place"></div>
+            </div>
+            <div id="plan"></div>
+            <div id="compose">
+              <div id="attachments"></div>
+              <textarea
+                autofocus
+                id="prompt"
+                rows="2"
+                placeholder="Ask Harbor anything, or type / for commands…"
+                spellcheck="false"
+              ></textarea>
+              <div id="controls"></div>
+            </div>
+            <div id="ideas"></div>
+            <div id="meta"></div>
+          </div>
+        </section>
+        <section id="panel" hidden></section>
+      </div>
+      <section id="console" hidden>
+        <div id="termhead"></div>
+        <div id="shells"></div>
+      </section>
+    </main>
+    <dialog><div id="dialog"></div></dialog>
+    <div id="toast" hidden></div>
+    <script src="bundle.js"></script>
+  </body>
+</html>
